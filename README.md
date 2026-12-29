@@ -32,6 +32,9 @@ keys, no touchscreen needed.
 
 **Home screen**
 - Pixel sakura theme for day and night, which can switch by itself
+- **Animated background:** cherry blossom petals drift over the home screen 🌸 You can
+  also choose twinkling stars or floating hearts, or turn it off. It rests when you
+  don't press any keys, to save battery
 - Matching icons for all apps in soft pinks or lilac
 - **Quick buttons** to turn the microphone, location, Wi-Fi, Bluetooth and more
   on and off right from the home screen, without searching through menus
@@ -39,7 +42,6 @@ keys, no touchscreen needed.
   what it does, for example open an app, change the volume or switch to silent
 - Favourites as icons or names, and weather
 - Widgets: next alarm, calendar (week or month), notes and to-dos
-- Optional drifting petals, stars or hearts
 
 **Notification drawer**
 - Brightness, volume, quick buttons and all notifications in one place
@@ -96,7 +98,7 @@ Compared with the home screen that comes with the KY-42C.
 |---|---|
 | 🔔 **Notification drawer** | brightness, volume and quick buttons right next to your notifications |
 | 🏠 **Home screen** | favourite apps, quick buttons, weather, next alarm, calendar, notes and to-dos |
-| 🎨 **Look** | sakura theme for day and night, matching icons, icon packs, moving petals |
+| 🎨 **Look** | sakura theme for day and night, matching icons, icon packs, animated cherry blossom petals |
 | 📱 **Apps** | search by typing, folders, your own order, hide apps, change icons |
 | ⚙️ **Settings** | opens many hidden Android settings, search, save and load everything |
 | ✅ **To-dos** | a to-do list, and you choose what shows on the home screen |
