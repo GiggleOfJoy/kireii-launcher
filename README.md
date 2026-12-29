@@ -1,139 +1,262 @@
-# S60 Launcher
+# Kireii Launcher ✿
 
-A native Android launcher inspired by the Symbian S60 era (Nokia N95/N70),
-built for keitai and flip phones with a physical keyboard. No touchscreen
-required for anything: D-pad, OK, Back, soft keys and number shortcuts
-drive the whole interface.
+A cute sakura home screen for keypad phones, made for flip phones like the
+**Kyocera KY-42C**. Everything works with the arrows, OK, Back and the soft
+keys, no touchscreen needed.
 
-## Screenshots
-
-Screenshots by [u/tesla94__](https://www.reddit.com/user/tesla94__/) on
-[r/flipphones](https://www.reddit.com/r/flipphones/), running version 1.7.42
-on a KYOCERA KYY31 (Android 10). Thanks!
+> **A personal project.** I made this launcher for myself and thought I'd share
+> it with whoever wants it. It wasn't made with the public in mind, so it follows
+> my own taste and my own phones.
+>
+> **Based on S60 Launcher.** Kireii is built on
+> [S60 Launcher](https://github.com/4kw4kw4k/s60-launcher) by
+> [4kw4kw4k](https://github.com/4kw4kw4k)
+> ([u/Zeitgeist1013](https://www.reddit.com/user/Zeitgeist1013/) on Reddit),
+> released under the MIT licence. A big thank you for the original and the huge
+> inspiration! 🌸
+>
+> **Important:** Claude was used for this project.
+>
+> It was tested on the Kyocera KY-42C and the emporia V188 LTE (TOUCHsmart.3), so
+> bugs can occur.
 
 <p>
-  <img src="docs/screenshots/home.jpg" alt="Home screen" width="240">
-  <img src="docs/screenshots/notifications.jpg" alt="Notifications" width="240">
-  <img src="docs/screenshots/apps.jpg" alt="App menu" width="240">
-  <img src="docs/screenshots/settings.jpg" alt="S60 Settings" width="240">
-  <img src="docs/screenshots/about.jpg" alt="About" width="240">
+  <img src="docs/screenshots/home.png" alt="Home screen by day" width="240">
+  <img src="docs/screenshots/night.png" alt="Home screen by night" width="240">
+  <img src="docs/screenshots/apps.png" alt="App menu" width="240">
 </p>
 
-Current version: **1.7.49** · Android 5.0+ (`minSdk 21`, `targetSdk 34`) ·
-no native code, one universal APK · package `fr.brice.s60launcher`
+**[Overview](#overview)** · **[Compared to the stock launcher](#compared-to-the-stock-launcher)** · **[Installation](#installation)** · **[Good to know](#good-to-know)**
 
-## Features
+## Overview
 
-- **100% keyboard-driven.** Arrows, OK, Back, Menu, configurable left/right
-  soft keys (with a "learn soft keys" screen, since key codes vary between
-  models), and number-key shortcuts (1–9). Every setting is reachable the
-  same way. Navigation key variants from other firmwares
-  (`KEYCODE_NAVIGATE_*`, Tab, page keys) are normalised, the selection
-  follows an emulated mouse pointer when the firmware provides one, and
-  pressing **0** on the home screen opens a key diagnostic showing
-  exactly what your phone sends.
-- **S60-style home screen.** Status bar (carrier, network type, battery,
-  notifications), digital or analogue clock (Settings > Clock, drawn in
-  the active theme's style), date, Active Standby-style favourites row,
-  music panel, and configurable soft key labels.
-- **App menu.** Grid (3–5 columns), alphabetical order or custom order,
-  folders, favourites, per-app custom icons, and app info. Long-press OK
-  (or Menu) for options, including **Uninstall…** with a launcher
-  confirmation (Cancel focused by default) followed by the system one.
-  System apps and the launcher itself are protected.
-- **Six themes.** Frutiger Aero, Retro Desktop, Flat Design, Aqua, a
-  native Android look and Cyberpunk (dark neon, angled panels, original
-  artwork, no game assets). No Material You, no giant widgets, no rounded cards
-  everywhere.
-- **Wallpapers.** Theme-generated retro background, solid colour, gallery
-  image (JPG/PNG/WebP, EXIF rotation respected) or the system wallpaper,
-  with fill/fit/centre framing. Text over the wallpaper adapts
-  automatically: black or white from the actual luminance, with a plaque
-  on busy backgrounds, and the D-pad selection stays readable in every
-  theme (WCAG contrast checked, 4.5:1 minimum).
-- **Icon packs.** ADW/Nova/GO/Apex-style packs (`appfilter.xml`) with
-  package-level matching, background/mask applied to unmapped icons, and a
-  coverage report when you pick a pack. You can also pick any icon from
-  the pack for a specific app by hand, and revert to the original icon.
-- **French, English and Japanese.** Settings > Language: System,
-  Français, English or 日本語, applied immediately, dates and sorting
-  included.
-- **Music panel.** Title, artist, album, artwork, progress, play/pause and
-  track skipping via MediaSession. Needs notification access permission,
-  requested from the home screen or settings.
-- **Notifications.** A notifications screen plus per-app badges, from the
-  same notification listener.
-- **Weather.** Open-Meteo, no API key, coordinates rounded to about 1 km.
-- **Gauges and quick toggles.** RAM/CPU/storage gauges, volume and
-  brightness sliders, Wi-Fi/Bluetooth/airplane/data/hotspot/torch and
-  friends. The whole gauges + shortcuts + toggles block can sit under the
-  favourites or just above the music panel.
-- **Optional sprite mascot (cat or dog).** A little grey cat or orange dog
-  wanders around the home screen (Settings > Mascot). It never walks
-  over the music panel or the clock, and it can be turned off.
-- **Light on resources.** Designed for 1 GB of RAM: no WebView, no
-  AndroidX, no third-party libraries, no permanent service, no wake locks.
+**Home screen**
+- Pixel sakura theme for day and night, which can switch by itself
+- Matching icons for all apps in soft pinks or lilac
+- **Quick buttons** to turn the microphone, location, Wi-Fi, Bluetooth and more
+  on and off right from the home screen, without searching through menus
+- **Your own keys:** press a key on the phone, Kireii detects it, and you choose
+  what it does, for example open an app, change the volume or switch to silent
+- Favourites as icons or names, and weather
+- Widgets: next alarm, calendar (week or month), notes and to-dos
+- Optional drifting petals, stars or hearts
 
-## Install
+**Notification drawer**
+- Brightness, volume, quick buttons and all notifications in one place
+- Delete single notifications or all at once
 
-1. Copy the APK to the phone and install it (allow installs from that
-   source if Android asks).
-2. Press Home and choose **S60 Launcher**, or use Android Settings >
-   Apps > Default apps > Home. The "Default launcher" entry in S60
-   Settings does the same thing.
-3. For music and badges, open the music panel on the home screen and
-   press OK to grant notification access.
+**Notes, to-dos and calendar**
+- Built into the launcher, no extra apps needed
+- Calendar entries with details and reminders, once or repeating, for example birthdays
+- Search, and delete several at once
+- Choose which to-dos show on the home screen
+- Automatic copies in `Documents/Kireii Launcher`, optionally locked with a
+  password (AES-256), and a restore option
 
-Installing over a previous version keeps all settings.
+**Outside screen (Kyocera KY-42C)**
+- A big clock with the date and a cute face or scene when the phone is closed
+- 28 designs, plus your own texts left and right of the time
+
+<img src="docs/screenshots/outside-screen.png" alt="Designs for the outside screen" width="720">
+
+**Small joys**
+- Nearly 300 old-school Japanese emojis and decorations to insert in notes,
+  to-dos and calendar entries
+- Magical opening and closing sounds, and short melodies for notifications
+- Five magical ringtones and six vibrations, from a tiny tick to strong
+- One clear menu for what happens on loud, vibrate and silent
+- A volume for each sound, and your own sound files if you like
+- A welcome page to start with, and a What's new page
+
+**Nice extras**
+- Search for apps and for settings by typing
+- Hide apps you don't use
+- Save and load all launcher settings
+
+<p>
+  <img src="docs/screenshots/notifications.png" alt="Notifications" width="240">
+  <img src="docs/screenshots/calendar.png" alt="Calendar" width="240">
+  <img src="docs/screenshots/todo.png" alt="To-do list" width="240">
+</p>
+<p>
+  <img src="docs/screenshots/library.png" alt="Library for the outside screen" width="240">
+  <img src="docs/screenshots/emojis.png" alt="Decorations" width="240">
+  <img src="docs/screenshots/sounds.png" alt="Sounds" width="240">
+</p>
+
+The pictures were made in a simulated phone with example data.
+
+## Compared to the stock launcher
+
+Compared with the home screen that comes with the KY-42C.
+
+### 🌸 New with Kireii
+
+| | What you get |
+|---|---|
+| 🔔 **Notification drawer** | brightness, volume and quick buttons right next to your notifications |
+| 🏠 **Home screen** | favourite apps, quick buttons, weather, next alarm, calendar, notes and to-dos |
+| 🎨 **Look** | sakura theme for day and night, matching icons, icon packs, moving petals |
+| 📱 **Apps** | search by typing, folders, your own order, hide apps, change icons |
+| ⚙️ **Settings** | opens many hidden Android settings, search, save and load everything |
+| ✅ **To-dos** | a to-do list, and you choose what shows on the home screen |
+| 🌙 **Outside screen** | 28 cute faces and scenes, or your own text next to the time |
+
+### 🌷 More than before
+
+| | Stock launcher | Kireii Launcher |
+|---|---|---|
+| **Quick buttons** \* | limited options, only reachable with the function button | on the home screen and in the notification drawer: Wi-Fi, Bluetooth, airplane mode, mobile data, hotspot, flashlight, location, microphone, camera, loud / vibrate / silent, rotation, brightness, battery saver, open apps |
+| **Phone keys** | 3 customize keys | detects many more keys, plus number and soft keys |
+| **Outside clock** | normal | big, customizable with your own text or Japanese emojis |
+| **Opening and closing sounds** | simple | cute and magical, each with its own volume |
+| **Backup** | SD card | copies with a password, and restore |
+
+<sub>\* Android doesn't let apps switch all of them directly, so some open the right settings screen instead.</sub>
+
+### 🤍 In both
+
+Calendar with reminders, notes, Japanese emojis, recently used apps, and deleting
+single notifications.
+
+The stock side comes from the
+[KY-42C manual](https://www.docomo.ne.jp/binary/pdf/support/manual/KY-42C_J_syousai.pdf)
+and from using the phone. Kyocera's own settings and calls keep working, and you can
+switch back to the stock launcher at any time.
+
+### The Android settings menu
+
+The KY-42C hides most of Android's normal settings. In Kireii, open
+**Android settings** in the app menu to reach many of them.
+
+### Different from S60 Launcher
+
+New are the sakura theme, notes, to-dos, calendar, outside screen, Japanese emojis, sounds,
+search and backup. The retro themes, music panel, system gauges and mascot were
+removed. If you like those, use the
+[original](https://github.com/4kw4kw4k/s60-launcher).
+
+## Installation
+
+You need a computer, a USB cable and about 10 minutes.
+
+### 1. Prepare the computer
+
+1. Download Google's
+   [platform-tools](https://developer.android.com/tools/releases/platform-tools)
+   and unpack them. This contains `adb`.
+2. Download the `.apk` file from the **Releases** page of this project and put
+   it into the `platform-tools` folder.
+3. Open a terminal in that folder.
+
+The commands below are for Mac and Linux. On Windows, write `.\adb` instead of
+`./adb`.
+
+### 2. Prepare the phone
+
+1. Open **Settings > About phone** and press OK on the **build number** seven
+   times. This unlocks the developer options.
+2. Open **Developer options** and turn on **USB debugging**.
+3. Connect the phone, run `./adb devices`, and allow the connection on the
+   phone. The list should then show your phone with the word `device`.
+
+Some phones hide these menus. In that case copy the APK to the phone and open
+it there. Kireii's app menu has an entry **Android settings** that can open
+many hidden settings screens, including the developer options.
+
+### 3. Install
+
+```
+./adb install -r KireiiLauncher_V1.0.1.apk
+```
+
+Press the Home key and choose Kireii Launcher. If nothing asks, open
+**Kireii Settings > Phone and permissions > Default launcher**. If the phone keeps
+asking, this sets it for good:
+
+```
+./adb shell cmd package set-home-activity kireii.launcher/.ui.HomeActivity
+```
+
+A new install starts with a finished look and a few example entries you can delete.
+On Kyocera flip phones, three keys are already assigned.
+
+If the KY-42C shows a cursor, hold function key III while Kireii is open to turn it
+off. The phone remembers it.
+
+### 4. Extra keys and notifications
+
+These steps turn on the *Kireii helper*. It lets you assign the phone's keys
+and shows notifications on phones that don't allow it otherwise. It cannot read
+what is on the screen. The first command also lets the location button switch
+location directly.
+
+```
+./adb shell pm grant kireii.launcher android.permission.WRITE_SECURE_SETTINGS
+```
+
+**Only on Android 13 or newer** (for example the emporia V188), also run:
+
+```
+./adb shell appops set kireii.launcher ACCESS_RESTRICTED_SETTINGS allow
+```
+
+Then open **Kireii Settings > Phone and permissions > Phone setup** on the phone
+and choose **Turn on**.
+
+### 5. Optional steps
+
+Run only what you need.
+
+| What it is for | Command |
+|---|---|
+| Let Kireii show your notifications in its notification drawer, if the phone's settings don't offer this | `./adb shell cmd notification allow_listener kireii.launcher/kireii.launcher.music.MediaNotificationListener` |
+| Silent mode with the sound button | `./adb shell cmd notification allow_dnd kireii.launcher` |
+| Brightness slider, notification melodies and ringtones | `./adb shell appops set kireii.launcher WRITE_SETTINGS allow` |
+| Your own vibration for notifications (switches the phone's own one off) | `./adb shell settings put system notification_vibration_intensity 0` |
+| Get the phone's own vibration back | `./adb shell settings delete system notification_vibration_intensity` |
+
+Some phones refuse the first command. Notifications then still come through the
+helper from step 4.
+
+You can turn off USB debugging again when you are done. The same steps are in the
+launcher under **Kireii Settings > About and help > Setup with a computer**.
+
+### Updating
+
+Install the new version with the same command as in step 3. Your notes, settings
+and permissions stay.
+
+## Good to know
+
+- **Tested on** a Kyocera KY-42C (Android 10) and an emporia V188 LTE
+  (TOUCHsmart.3, Android 14). It may work on other phones with Android 8 or newer.
+- **Outside screen:** the cards only work on Kyocera phones with the same outside
+  screen system as the KY-42C. No root needed.
+- **Alarms:** the widget shows the next alarm. Many alarm apps don't tell Android
+  about the others.
+- **Text boxes** show plain symbols on the outside screen, no colour emojis.
+- **Privacy:** no account, no ads, no tracking. Notes, to-dos and calendar entries
+  are saved only on the phone and never sent to the internet. The
+  launcher only goes online for the weather, from
+  [Open-Meteo](https://open-meteo.com).
+- **No guarantee:** you install it at your own risk.
 
 ## Build
 
-With Gradle (Android Studio or command line):
-
-```bash
-gradle assembleDebug
-```
-
-Without Gradle, with JDK 17 + Android SDK 34 + kotlinc:
-
-```bash
-./build-apk.sh
-```
-
-## Honest limitations
-
-- Developed and tested on a Sharp A207SH (Android 10, 1 GB RAM), and
-  confirmed working on a Sharp running Android 5.1. Other keitai models
-  are untested, soft key codes especially — feedback with your exact
-  model and a photo of the key diagnostic (key **0** on the home
-  screen) is very welcome.
-- Kyocera: the D-pad was first reported inoperative on a KYF42 and is
-  now confirmed working; the exact cause is unknown (key normalization
-  and/or the firmware pointer mode, long-press **F3** toggles it). If it
-  ever stops, press **0** for the key diagnostic: `MOTION` events only
-  mean pointer mode, where no key events reach any app.
-- No T9 search in the app menu yet.
-- The network indicator shows the connection type (4G, 3G…), not signal
-  strength. It needs the `READ_PHONE_STATE` permission; Settings >
-  Network type asks for it, and Settings > About shows the full network
-  diagnostic.
-- Test builds are signed with a debug key. A future properly signed
-  release will require a reinstall, so settings may not carry over that
-  one time.
-- Without root, Android reserves hotspot switching to system apps: the
-  hotspot button opens the right settings screen instead of toggling
-  directly.
+`./build-apk.sh`, with JDK 17, Android SDK 34 and Kotlin 1.9.24. Set `JAVA_HOME`,
+`ANDROID_HOME` and `KOTLINC` to your folders. An APK you build yourself has a
+different signature, so it can't be installed over the one from Releases.
 
 ## Credits and licence
 
-- Weather data: [Open-Meteo](https://open-meteo.com), under
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Cat and dog sprites provided by the author for this project. The pixel font is
-  an original creation. Icon packs you install remain their authors'
-  property, under their own licences.
-- Kotlin and the Android SDK are Apache 2.0; see `NOTICE.md`.
-- S60 Launcher is an independent project, not affiliated with Nokia,
-  Microsoft, Apple or Google.
+- Original: [S60 Launcher](https://github.com/4kw4kw4k/s60-launcher) by
+  [4kw4kw4k](https://github.com/4kw4kw4k)
+  ([u/Zeitgeist1013](https://www.reddit.com/user/Zeitgeist1013/) on Reddit)
+- Claude was used for the changes in Kireii Launcher
+- Weather data: [Open-Meteo](https://open-meteo.com),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- More in [NOTICE.md](NOTICE.md)
 
-The code is released under the **MIT licence** (Copyright © 2026 Brice);
-see `LICENSE`.
+Released under the [MIT licence](LICENSE). Not affiliated with Kyocera, NTT
+DOCOMO, emporia or Nokia.

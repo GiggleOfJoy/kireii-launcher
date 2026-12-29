@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="fr.brice.s60launcher">
+    package="kireii.launcher">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Nom de l'opérateur et type de réseau (4G, 3G, EDGE…) dans la barre d'état. -->
@@ -16,22 +16,40 @@
     <uses-permission
         android:name="android.permission.CAMERA"
         android:maxSdkVersion="22" />
-    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Météo Open-Meteo uniquement : coordonnées de la ville choisie. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- Lecture de l'image choisie dans Datafolder, qui ne transmet pas
          de permission d'accès avec son résultat. -->
     <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
+        android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <!-- Demande de désinstallation depuis le menu App ; Android garde
          toujours sa propre confirmation système. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Only effective after "adb shell pm grant": location switch and helper service. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Only after "adb shell pm grant": all alarms in the widget, not just the next one. -->
+    <uses-permission android:name="android.permission.DUMP" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <!-- Silent mode counts as Do Not Disturb. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Keeps the phone awake for the second a closing sound lasts. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Reminders of the calendar after a restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Calendar widget: read only, asked when the calendar is first opened. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Clock apps only show their list of alarms to apps that declare this. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
 
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
@@ -114,7 +132,7 @@
     </queries>
 
     <application
-        android:name=".S60App"
+        android:name="kireii.launcher.KireiiApp"
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
         android:requestLegacyExternalStorage="true"
@@ -123,8 +141,12 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- The outside screen of Kyocera flip phones; other phones lack it. -->
+        <uses-library android:name="jp.kyocera.sublcd" android:required="false" />
+        <uses-library android:name="jp.kyocera.android.bitmapfont" android:required="false" />
+
         <activity
-            android:name=".ui.HomeActivity"
+            android:name="kireii.launcher.ui.HomeActivity"
             android:clearTaskOnLaunch="true"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
             android:exported="true"
@@ -140,7 +162,7 @@
         </activity>
 
         <activity
-            android:name=".ui.DrawerActivity"
+            android:name="kireii.launcher.ui.DrawerActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -148,7 +170,7 @@
             android:launchMode="singleTop" />
 
         <activity
-            android:name=".ui.SettingsActivity"
+            android:name="kireii.launcher.ui.SettingsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -157,12 +179,12 @@
 
         <!-- Point d'entrée visible dans le menu des applications pour la configuration. -->
         <activity-alias
-            android:name=".ui.SettingsAlias"
+            android:name="kireii.launcher.ui.SettingsAlias"
             android:excludeFromRecents="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="@string/settings_label"
-            android:targetActivity=".ui.SettingsActivity">
+            android:targetActivity="kireii.launcher.ui.SettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -170,7 +192,7 @@
         </activity-alias>
 
         <activity
-            android:name=".ui.NotificationsActivity"
+            android:name="kireii.launcher.ui.NotificationsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -179,12 +201,12 @@
 
         <!-- Bouton Notifications visible dans le menu des applications. -->
         <activity-alias
-            android:name=".ui.NotificationsAlias"
+            android:name="kireii.launcher.ui.NotificationsAlias"
             android:excludeFromRecents="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:label="@string/notifications_label"
-            android:targetActivity=".ui.NotificationsActivity">
+            android:targetActivity="kireii.launcher.ui.NotificationsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -192,7 +214,7 @@
         </activity-alias>
 
         <activity
-            android:name=".ui.AppPickerActivity"
+            android:name="kireii.launcher.ui.AppPickerActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -200,15 +222,192 @@
             android:launchMode="singleTop" />
 
         <activity
-            android:name=".ui.IconPickerActivity"
+            android:name="kireii.launcher.ui.IconPickerActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
             android:excludeFromRecents="true"
             android:exported="false"
             android:finishOnTaskLaunch="true"
             android:launchMode="singleTop" />
 
+        <activity
+            android:name="kireii.launcher.ui.RecentAppsActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:finishOnTaskLaunch="true"
+            android:launchMode="singleTop" />
+
+        <activity-alias
+            android:name="kireii.launcher.ui.RecentAppsAlias"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/x_open_apps"
+            android:targetActivity="kireii.launcher.ui.RecentAppsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name="kireii.launcher.ui.SystemScreensActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity-alias
+            android:name="kireii.launcher.ui.SystemScreensAlias"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/y_title"
+            android:targetActivity="kireii.launcher.ui.SystemScreensActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name="kireii.launcher.ui.SearchActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity-alias
+            android:name="kireii.launcher.ui.SearchAlias"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/z_search"
+            android:targetActivity="kireii.launcher.ui.SearchActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name="kireii.launcher.ui.CalendarActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name="kireii.launcher.ui.NotesActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name="kireii.launcher.ui.OutsideLibraryActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name="kireii.launcher.ui.OutsideTextActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="kireii.launcher.ui.PageActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+
+        <activity
+            android:name="kireii.launcher.ui.AskTextActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="kireii.launcher.ui.NoteEditActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="kireii.launcher.ui.EntryEditActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="kireii.launcher.ui.EntriesActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name="kireii.launcher.ui.TodoActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
         <service
-            android:name=".music.MediaNotificationListener"
+            android:name="kireii.launcher.system.HelperService"
+            android:exported="true"
+            android:label="@string/x_helper_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/helper_service" />
+        </service>
+
+        <receiver
+            android:name="kireii.launcher.system.CameraAdmin"
+            android:exported="true"
+            android:label="@string/x_camera_control"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="kireii.launcher.system.CallReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="kireii.launcher.system.ReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="kireii.launcher.music.MediaNotificationListener"
             android:exported="true"
             android:label="@string/media_listener_label"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">

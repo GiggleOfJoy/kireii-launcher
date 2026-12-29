@@ -15,7 +15,7 @@ BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 APP="app/src/main"
 BUILD="build/manual"
-OUT="${1:-$HOME/workspace/goals/launcher-android-r-tro-symbian-s60/files/S60-Launcher-1.7.49.apk}"
+OUT="${1:-build/KireiiLauncher.apk}"
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD/gen" "$BUILD/classes" "$BUILD/dex" "$(dirname "$OUT")"
@@ -27,10 +27,10 @@ echo "== Ressources (aapt2) =="
   -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
   --java "$BUILD/gen" \
-  --min-sdk-version 21 \
-  --target-sdk-version 34 \
-  --version-code 86 \
-  --version-name 1.7.49 \
+  --min-sdk-version 26 \
+  --target-sdk-version 28 \
+  --version-code 10 \
+  --version-name V1.0.1 \
   -A "$APP/assets" \
   "$BUILD/res.zip"
 
@@ -49,7 +49,7 @@ echo "== Dex (d8) =="
 (cd "$BUILD/classes" && "$JAVA_HOME/bin/jar" cf "../r.jar" .)
 "$BUILD_TOOLS/d8" \
   --lib "$ANDROID_JAR" \
-  --min-api 21 \
+  --min-api 26 \
   --output "$BUILD/dex" \
   "$BUILD/classes.jar" "$BUILD/r.jar" "$KOTLIN_STDLIB"
 
@@ -71,7 +71,7 @@ if [ ! -f "$KEYSTORE" ]; then
     -storepass android -keypass android \
     -alias androiddebugkey \
     -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=S60 Launcher Debug,O=Brice,C=FR" >/dev/null
+    -dname "CN=Kireii Launcher Debug" >/dev/null
 fi
 "$BUILD_TOOLS/apksigner" sign \
   --ks "$KEYSTORE" \

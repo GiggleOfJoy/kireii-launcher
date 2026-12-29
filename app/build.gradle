@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace "fr.brice.s60launcher"
+    namespace "kireii.launcher"
     compileSdk 34
 
     defaultConfig {
-        applicationId "fr.brice.s60launcher"
-        minSdk 21
-        targetSdk 34
-        versionCode 86
-        versionName "1.7.49"
+        applicationId "kireii.launcher"
+        minSdk 26
+        targetSdk 28
+        versionCode 10
+        versionName "V1.0.1"
     }
 
     buildTypes {

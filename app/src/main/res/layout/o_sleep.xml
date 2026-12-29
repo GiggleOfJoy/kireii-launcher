@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/bigtime.py. Drawn by the phone's system. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#ff000000">
+    <ImageView android:layout_width="11px" android:layout_height="16px"
+        android:layout_marginLeft="17px" android:layout_marginTop="2px"
+        android:src="@drawable/o_l_sleep" />
+    <ImageView android:layout_width="56px" android:layout_height="28px"
+        android:layout_marginLeft="30px" android:layout_marginTop="4px"
+        android:id="@android:id/icon" />
+    <ImageView android:layout_width="29px" android:layout_height="16px"
+        android:layout_marginLeft="88px" android:layout_marginTop="2px"
+        android:src="@drawable/o_r_sleep" />
+    <FrameLayout android:layout_width="28px" android:layout_height="16px"
+        android:layout_marginLeft="0px" android:layout_marginTop="20px">
+        <SubLcdTextView android:id="@android:id/title"
+            android:layout_width="wrap_content" android:layout_height="16px"
+            android:layout_gravity="end" android:textColor="#ffffffff"
+            android:background="#ff000000" />
+    </FrameLayout>
+    <FrameLayout android:layout_width="40px" android:layout_height="16px"
+        android:layout_marginLeft="88px" android:layout_marginTop="20px">
+        <SubLcdTextView android:id="@android:id/text1"
+            android:layout_width="wrap_content" android:layout_height="16px"
+            android:layout_gravity="start" android:textColor="#ffffffff"
+            android:background="#ff000000" />
+    </FrameLayout>
+</FrameLayout>

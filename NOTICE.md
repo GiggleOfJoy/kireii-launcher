@@ -1,4 +1,7 @@
-# Mentions et licences — S60 Launcher
+# Mentions et licences — Kireii Launcher
+
+Kireii Launcher est basé sur S60 Launcher de 4kw4kw4k
+(https://github.com/4kw4kw4k/s60-launcher).
 
 ## Technologies utilisées
 
@@ -10,10 +13,6 @@
 - **Données météo : Open-Meteo** (https://open-meteo.com) — données sous
   licence **Creative Commons Attribution 4.0 International (CC BY 4.0)**
   (https://creativecommons.org/licenses/by/4.0/).
-- **Sprites des mascottes chat et chien**
-  (`app/src/main/assets/cat_atlas.png` et `dog_atlas.png`, animations
-  Walk/Run/Jump/Idle/Slide) : fournis par Brice pour ce projet ; publication
-  autorisée par Brice le 28 décembre 2026.
 - **Racine de certification ISRG Root X1**
   (`app/src/main/assets/isrg_root_x1.pem`) : certificat public de
   l'Internet Security Research Group, embarqué pour que la météo
@@ -30,10 +29,12 @@
 
 Les noms de marques éventuellement cités appartiennent à leurs propriétaires.
 S60 Launcher est un projet indépendant, sans affiliation avec Nokia,
-Microsoft, Apple ou Google. Les thèmes portent le nom de leur design
-(Frutiger Aero, Rétro Bureau, Flat Design, Aqua, Android natif).
+Microsoft, Apple ou Google.
 
 ## Licence du code du projet
 
 Le code de S60 Launcher est publié sous **licence MIT**
 (Copyright © 2026 Brice) ; voir le fichier `LICENSE` à la racine du projet.
+
+Modifications pour Kireii Launcher : Copyright © 2026 GiggleofJoy, sous la même
+licence MIT.
